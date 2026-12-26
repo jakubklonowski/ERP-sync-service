@@ -32,6 +32,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - `src/ErpSync.Worker` — host that consumes the messages
 - `src/ErpSync.Api` — host that serves reports and sync status
 - `tests/*` — Unit, Integration (Testcontainers), Contract, Architecture
+- `docs/adr` — architecture decision records
 
 ## Hard rules
 - Never run git commands that change state (commit, push, reset, checkout, stash). Read-only git is fine.
