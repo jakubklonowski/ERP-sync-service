@@ -4,6 +4,7 @@
 
 ## Before any task
 - Read `CLAUDE.local.md` too, if it exists.
+- Read the task's spec in `docs/specs/`, if there is one. New specs start from `docs/specs/_template.md`.
 - Work only on the task named in the prompt.
 
 ## Workflow (spec-driven)
