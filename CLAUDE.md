@@ -23,6 +23,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - Integration tests (Docker required): `dotnet test --filter "Category=Integration"`
 - Test runner is Microsoft.Testing.Platform (`global.json`): `--filter` works, VSTest-only switches such as `-nologo` do not.
 - A Claude Code Stop hook (`.claude/hooks/verify.sh`) runs build, format check and fast tests when files other than Markdown changed.
+- CI (`.github/workflows/ci.yml`) runs build, format check and all tests on pull requests and on `main`.
 
 ## Layout
 - `src/ErpSync.Contracts` — v1 message records, no dependencies
