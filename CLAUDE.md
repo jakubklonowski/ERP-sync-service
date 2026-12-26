@@ -27,6 +27,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - `src/ErpSync.Contracts` — v1 message records, no dependencies
 - `src/ErpSync.Core` — mapping, report generation, ports (interfaces)
 - `src/ErpSync.Infrastructure` — Dapper, RabbitMQ.Client, inbox, DbUp scripts
+- `src/ErpSync.Worker` — host that consumes the messages
 
 ## Hard rules
 - Never run git commands that change state (commit, push, reset, checkout, stash). Read-only git is fine.

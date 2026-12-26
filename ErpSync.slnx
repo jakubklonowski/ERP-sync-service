@@ -3,5 +3,6 @@
     <Project Path="src/ErpSync.Contracts/ErpSync.Contracts.csproj" />
     <Project Path="src/ErpSync.Core/ErpSync.Core.csproj" />
     <Project Path="src/ErpSync.Infrastructure/ErpSync.Infrastructure.csproj" />
+    <Project Path="src/ErpSync.Worker/ErpSync.Worker.csproj" />
   </Folder>
 </Solution>

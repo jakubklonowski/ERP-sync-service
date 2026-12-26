@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <UserSecretsId>dotnet-ErpSync.Worker-adff5415-80bd-470c-a4ce-a8b128f5eafe</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ErpSync.Infrastructure\ErpSync.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
