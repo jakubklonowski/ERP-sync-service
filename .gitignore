@@ -483,3 +483,4 @@ $RECYCLE.BIN/
 
 .claude/settings.local.json
 CLAUDE.local.md
+.claude/.verify-*

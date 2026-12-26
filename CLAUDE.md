@@ -21,6 +21,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - Format check: `dotnet format --verify-no-changes`
 - Fast tests: `dotnet test --filter "Category!=Integration"`
 - Integration tests (Docker required): `dotnet test --filter "Category=Integration"`
+- A Claude Code Stop hook (`.claude/hooks/verify.sh`) runs build, format check and fast tests when files other than Markdown changed.
 
 ## Layout
 - `src/ErpSync.Contracts` — v1 message records, no dependencies
