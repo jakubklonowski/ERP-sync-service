@@ -1,0 +1,44 @@
+# ERP Sync Service
+
+.NET 10 worker + minimal API that consumes integration events (RabbitMQ) and writes them into a simulated legacy ERP database (SQL Server, Dapper), and generates XSD-validated XML reports.
+
+## Before any task
+- Read `CLAUDE.local.md` too, if it exists.
+- Work only on the task named in the prompt.
+
+## Workflow (spec-driven)
+Stages in order; do not start the next one early.
+1. **Requirements** — a spec with goal, scope and numbered acceptance criteria (AC). If they are unclear or missing, ask; do not invent behaviour.
+2. **Plan** — files to change, tests to write, open questions. Wait for approval.
+3. **Tests** — named after the AC IDs, failing for the expected reason. The owner reviews them before any implementation.
+4. **Code** — the minimum that makes the approved tests pass.
+5. **Review** — build, format check and tests are green, deviations from the spec are reported, the owner reviews the diff.
+
+Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
+
+## Commands
+- Build: `dotnet build -warnaserror`
+- Format check: `dotnet format --verify-no-changes`
+- Fast tests: `dotnet test --filter "Category!=Integration"`
+- Integration tests (Docker required): `dotnet test --filter "Category=Integration"`
+
+## Layout
+- `src/ErpSync.Contracts` — v1 message records, no dependencies
+- `src/ErpSync.Core` — mapping, report generation, ports (interfaces)
+- `src/ErpSync.Infrastructure` — Dapper, RabbitMQ.Client, inbox, DbUp scripts
+
+## Hard rules
+- Never run git commands that change state (commit, push, reset, checkout, stash). Read-only git is fine.
+- Never modify an approved test to make it pass; stop and explain.
+- Never edit an existing DbUp script or a published `*.v1` contract.
+- No EF Core, MassTransit, MediatR, AutoMapper, FluentAssertions. No new NuGet package without asking.
+
+## Versions
+- Use the latest stable version of every dependency (NuGet, SDK feature band, GitHub Actions, Docker images), pinned explicitly. If the latest one breaks something or changed its licence, say so and let the owner decide.
+- Target framework stays `net10.0` (LTS).
+
+## Style
+- Nullable reference types respected; no `!` to silence warnings without a reason.
+- `async` all the way with `CancellationToken`; structured logging with message templates.
+- Records for contracts and DTOs; explicit SQL in Infrastructure only.
+- Tests: xUnit, AC IDs in test names (`AC_1_3_...`), integration tests tagged `[Trait("Category", "Integration")]`.
