@@ -32,7 +32,20 @@
       "Bash(git rm *)",
       "Bash(git tag *)",
       "Bash(git branch -d *)",
-      "Bash(git branch -D *)"
+      "Bash(git branch -D *)",
+      "Bash(git branch -m *)",
+      "Bash(git branch -M *)",
+      "Bash(git branch -f *)",
+      "Bash(git revert *)",
+      "Bash(git fetch *)",
+      "Bash(git mv *)",
+      "Bash(git apply *)",
+      "Bash(git am *)",
+      "Bash(git update-ref *)",
+      "Bash(git remote add *)",
+      "Bash(git remote remove *)",
+      "Bash(git remote set-url *)",
+      "Bash(gh pr merge *)"
     ]
   },
   "hooks": {
