@@ -21,6 +21,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - Format check: `dotnet format --verify-no-changes`
 - Fast tests: `dotnet test --filter "Category!=Integration"`
 - Integration tests (Docker required): `dotnet test --filter "Category=Integration"`
+- Test runner is Microsoft.Testing.Platform (`global.json`): `--filter` works, VSTest-only switches such as `-nologo` do not.
 - A Claude Code Stop hook (`.claude/hooks/verify.sh`) runs build, format check and fast tests when files other than Markdown changed.
 
 ## Layout
@@ -29,6 +30,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - `src/ErpSync.Infrastructure` — Dapper, RabbitMQ.Client, inbox, DbUp scripts
 - `src/ErpSync.Worker` — host that consumes the messages
 - `src/ErpSync.Api` — host that serves reports and sync status
+- `tests/*` — Unit, Integration (Testcontainers), Contract, Architecture
 
 ## Hard rules
 - Never run git commands that change state (commit, push, reset, checkout, stash). Read-only git is fine.

@@ -6,4 +6,10 @@
     <Project Path="src/ErpSync.Infrastructure/ErpSync.Infrastructure.csproj" />
     <Project Path="src/ErpSync.Worker/ErpSync.Worker.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ErpSync.ArchitectureTests/ErpSync.ArchitectureTests.csproj" />
+    <Project Path="tests/ErpSync.ContractTests/ErpSync.ContractTests.csproj" />
+    <Project Path="tests/ErpSync.IntegrationTests/ErpSync.IntegrationTests.csproj" />
+    <Project Path="tests/ErpSync.UnitTests/ErpSync.UnitTests.csproj" />
+  </Folder>
 </Solution>
