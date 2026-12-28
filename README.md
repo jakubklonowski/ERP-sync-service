@@ -30,6 +30,12 @@ dotnet test --filter "Category!=Integration"
 
 Integration tests (`dotnet test --filter "Category=Integration"`) require Docker.
 
+To run the build, format check and fast tests before every push, enable the git hook once per clone (`git push --no-verify` skips it):
+
+```sh
+git config core.hooksPath .githooks
+```
+
 <!-- TODO: running the service locally.-->
 
 ## Decisions

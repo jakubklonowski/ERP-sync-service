@@ -1,0 +1,3 @@
+#!/bin/bash
+CLAUDE_PROJECT_DIR=$PWD
+. .claude/hooks/verify.sh
