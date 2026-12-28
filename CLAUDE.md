@@ -40,6 +40,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - Never modify an approved test to make it pass; stop and explain.
 - Never edit an existing DbUp script or a published `*.v1` contract.
 - No EF Core, MassTransit, MediatR, AutoMapper, FluentAssertions. No new NuGet package without asking.
+- `ErpSync.Core` has no NuGet packages; an architecture test enforces it. If Core needs one (e.g. `Microsoft.Extensions.Logging.Abstractions`), ask first; once approved, turn that test into an allowlist instead of removing it.
 
 ## Versions
 - Use the latest stable version of every dependency (NuGet, SDK feature band, GitHub Actions, Docker images), pinned explicitly. If the latest one breaks something or changed its licence, say so and let the owner decide.
