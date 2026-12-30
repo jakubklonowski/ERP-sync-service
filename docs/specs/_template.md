@@ -4,8 +4,8 @@
 One or two sentences: what problem this solves.
 
 ## Scope / Non-goals
-- In:
-- Out:
+- In: what this spec delivers
+- Out: what might be expected but is deliberately left out
 
 ## Contracts & data
 Messages, endpoints, tables touched. Link schemas.
