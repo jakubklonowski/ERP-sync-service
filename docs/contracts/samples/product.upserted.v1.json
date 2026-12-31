@@ -1,0 +1,12 @@
+{
+  "messageId": "7f1c2a9e-4b3d-4e8a-9c61-2d5f8a0b1c34",
+  "type": "product.upserted.v1",
+  "occurredAt": "2026-12-31T12:00:00Z",
+  "correlationId": "demo-001",
+  "payload": {
+    "productCode": "KUB-001",
+    "name": "Kubek ceramiczny 300 ml",
+    "netPrice": 24.90,
+    "vatRate": "23"
+  }
+}

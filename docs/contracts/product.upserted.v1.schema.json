@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "product.upserted.v1",
+  "type": "object",
+  "required": ["messageId", "type", "occurredAt", "correlationId", "payload"],
+  "properties": {
+    "messageId": { "type": "string", "format": "uuid" },
+    "type": { "const": "product.upserted.v1" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string", "minLength": 1 },
+    "payload": {
+      "type": "object",
+      "required": ["productCode", "name", "netPrice", "vatRate"],
+      "properties": {
+        "productCode": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "netPrice": { "type": "number", "minimum": 0 },
+        "vatRate": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
