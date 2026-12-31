@@ -68,7 +68,13 @@ dotnet build
 dotnet test
 ```
 
-Run the hosts in separate terminals:
+Give the Worker its connection string once with the password from `.env`:
+
+```sh
+dotnet user-secrets set "ConnectionStrings:Erp" "Server=127.0.0.1,1433;Database=ErpSync;User Id=sa;Password=<MSSQL_SA_PASSWORD>;TrustServerCertificate=True" --project src/ErpSync.Worker
+```
+
+Run the hosts in separate terminals. The Worker creates the database and applies the migrations when it starts.
 
 ```sh
 dotnet run --project src/ErpSync.Worker
