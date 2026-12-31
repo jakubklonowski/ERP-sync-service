@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "stock.changed.v1",
+  "type": "object",
+  "required": ["messageId", "type", "occurredAt", "correlationId", "payload"],
+  "properties": {
+    "messageId": { "type": "string", "format": "uuid" },
+    "type": { "const": "stock.changed.v1" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string", "minLength": 1 },
+    "payload": {
+      "type": "object",
+      "required": ["productCode", "warehouseCode", "quantity"],
+      "properties": {
+        "productCode": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "warehouseCode": { "type": "string", "minLength": 1, "maxLength": 3 },
+        "quantity": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

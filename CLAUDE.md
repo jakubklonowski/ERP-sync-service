@@ -34,6 +34,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - `src/ErpSync.Worker` — host that consumes the messages
 - `src/ErpSync.Api` — host that serves reports and sync status
 - `tests/*` — Unit, Integration (Testcontainers), Contract, Architecture
+- `docs/contracts` — JSON Schemas and sample messages of the v1 contracts
 - `docs/adr` — architecture decision records
 
 ## Hard rules

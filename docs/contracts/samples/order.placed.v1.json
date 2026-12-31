@@ -1,0 +1,17 @@
+{
+  "messageId": "e9c4f7a2-1d58-4b63-a0f7-8b2c6d4e3a19",
+  "type": "order.placed.v1",
+  "occurredAt": "2026-12-31T12:02:00Z",
+  "correlationId": "demo-003",
+  "payload": {
+    "orderNumber": "ZAM/2026/0001",
+    "lines": [
+      {
+        "productCode": "KUB-001",
+        "quantity": 2,
+        "netPrice": 24.90,
+        "vatRate": "23"
+      }
+    ]
+  }
+}

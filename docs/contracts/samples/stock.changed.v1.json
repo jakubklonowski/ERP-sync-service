@@ -1,0 +1,11 @@
+{
+  "messageId": "b3a8d5c1-6f24-4a7e-8d90-1c5e9f2a7b46",
+  "type": "stock.changed.v1",
+  "occurredAt": "2026-12-31T12:01:00Z",
+  "correlationId": "demo-002",
+  "payload": {
+    "productCode": "KUB-001",
+    "warehouseCode": "MAG",
+    "quantity": 120
+  }
+}
