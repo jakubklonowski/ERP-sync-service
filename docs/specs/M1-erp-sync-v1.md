@@ -71,6 +71,9 @@ Adhere to ADR-001 and ADR-002.
 Temporary errors: the message goes back to the queue after a short fixed pause.
 Permanent errors: the message goes to the DLQ.
 
+An outdated event is skipped and acknowledged even if it could not be written to the ERP because of business logic e.g. because its VAT rate has no legacy code.
+This does not apply to messages rejected by AC-1.11, AC-1.19 or AC-1.21: they go to the DLQ regardless of their age.
+
 The worker ignores unknown fields. JSON Schemas are checked in contract tests, not by the worker.
 
 ## Verification
