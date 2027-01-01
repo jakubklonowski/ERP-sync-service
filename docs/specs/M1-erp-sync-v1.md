@@ -26,6 +26,16 @@ The service also keeps its own tables: an inbox of processed `messageId`s and th
 
 Events carry business values, never ERP codes.
 
+VAT rates map to legacy codes as below, ignoring letter case. Any other value has no legacy code.
+
+| `vatRate` | Legacy code |
+|-----------|-------------|
+| `23`      | `A`         |
+| `8`       | `B`         |
+| `5`       | `C`         |
+| `0`       | `D`         |
+| `zw`      | `E`         |
+
 ## Acceptance criteria
 - AC-1.1 Given a `product.upserted.v1` event when the product does not exist then it is inserted into `TW_KART`
 - AC-1.2 Given a `product.upserted.v1` event when the product already exists in `TW_KART` then it is updated
