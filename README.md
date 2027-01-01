@@ -38,8 +38,10 @@ It has following tables:
 
 Like in an old system, the names are cryptic, values are coded and there are no foreign keys.
 
-The service will have two tables of its own:
+The service also has a table of its own:
 - `inbox` - processed messages
+
+One more is planned:
 - `last_change` - `occurredAt` of the last change applied to each product and stock record. Older events are skipped to not overwrite more recent data
 
 ### What it is meant to show
