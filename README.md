@@ -114,6 +114,7 @@ Architecture decision records live in [`docs/adr`](docs/adr).
 - [ADR-001: ORM choice for integration](docs/adr/0001-ORM-choice.md)
 - [ADR-002: event consumer service](docs/adr/0002-messaging-library.md)
 - [ADR-003: RabbitMQ topology](docs/adr/0003-rabbitmq-topology.md)
+- [ADR-004: inbox for idempotent processing](docs/adr/0004-inbox.md)
 
 ## AI usage and quality tools
 
