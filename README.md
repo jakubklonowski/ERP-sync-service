@@ -112,6 +112,7 @@ Architecture decision records live in [`docs/adr`](docs/adr).
 - [ADR-000: Record architecture decisions](docs/adr/0000-record-architecture-decisions.md)
 - [ADR-001: ORM choice for integration](docs/adr/0001-ORM-choice.md)
 - [ADR-002: event consumer service](docs/adr/0002-messaging-library.md)
+- [ADR-003: RabbitMQ topology](docs/adr/0003-rabbitmq-topology.md)
 
 ## AI usage and quality tools
 
