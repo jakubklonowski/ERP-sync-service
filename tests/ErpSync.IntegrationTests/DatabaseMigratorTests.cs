@@ -41,7 +41,7 @@ public sealed class DatabaseMigratorTests : IAsyncLifetime
         }
 
         Assert.Equal(
-            ["MAG", "MAG_STAN", "TW_KART", "ZAM_NAG", "ZAM_POZ"],
+            ["MAG", "MAG_STAN", "TW_KART", "ZAM_NAG", "ZAM_POZ", "inbox"],
             tables.Order(StringComparer.Ordinal));
     }
 }
