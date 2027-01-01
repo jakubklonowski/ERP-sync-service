@@ -3,6 +3,7 @@
   <ItemGroup>
     <PackageReference Include="dbup-sqlserver" />
     <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="RabbitMQ.Client" />
     <EmbeddedResource Include="Scripts\*.sql" />
   </ItemGroup>
 

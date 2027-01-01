@@ -36,6 +36,7 @@ Tasks with no behaviour to specify (scaffolding, CI, docs) skip stages 1 and 3.
 - `tests/*` — Unit, Integration (Testcontainers), Contract, Architecture
 - `docs/contracts` — JSON Schemas and sample messages of the v1 contracts
 - `docs/adr` — architecture decision records
+- `docker/rabbitmq` — RabbitMQ policy, imported by the `rabbitmq-setup` service in `docker-compose.yml`
 
 ## Hard rules
 - Never run git commands that change state (commit, push, reset, checkout, stash). Read-only git is fine.
