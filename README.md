@@ -68,10 +68,11 @@ dotnet build
 dotnet test
 ```
 
-Give the Worker its connection string once with the password from `.env`:
+Give the Worker its connection settings once, with the passwords and RabbitMQ user from `.env`:
 
 ```sh
 dotnet user-secrets set "ConnectionStrings:Erp" "Server=127.0.0.1,1433;Database=ErpSync;User Id=sa;Password=<MSSQL_SA_PASSWORD>;TrustServerCertificate=True" --project src/ErpSync.Worker
+dotnet user-secrets set "RabbitMq:Uri" "amqp://<RABBITMQ_USER>:<RABBITMQ_PASSWORD>@127.0.0.1:5672" --project src/ErpSync.Worker
 ```
 
 Run the hosts in separate terminals. The Worker creates the database and applies the migrations when it starts.
