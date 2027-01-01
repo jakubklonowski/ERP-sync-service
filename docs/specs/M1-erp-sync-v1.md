@@ -36,6 +36,12 @@ VAT rates map to legacy codes as below, ignoring letter case. Any other value ha
 | `0`       | `D`         |
 | `zw`      | `E`         |
 
+An order is created with the status `new`, stored in `zn_Status` as `N`.
+The event has no separate order date so `zn_Data` is its `occurredAt` in Polish local time (`Europe/Warsaw`), as the ERP works in local time.
+
+`occurredAt` may have any UTC offset, but it must have one. Without it the service would have to guess the time zone, and a wrong guess would silently write a wrong date to the ERP.
+Assuming Polish time is not safe either: when the clocks go back in October, one hour occurs twice. Such a message is rejected, so the error is visible in the DLQ and nothing is lost.
+
 ## Acceptance criteria
 - AC-1.1 Given a `product.upserted.v1` event when the product does not exist then it is inserted into `TW_KART`
 - AC-1.2 Given a `product.upserted.v1` event when the product already exists in `TW_KART` then it is updated
@@ -56,6 +62,8 @@ VAT rates map to legacy codes as below, ignoring letter case. Any other value ha
 - AC-1.17 Given an `order.placed.v1` event when it contains an order status then that status is ignored and the order is created as `new`
 - AC-1.18 Given a `stock.changed.v1` or `order.placed.v1` event when it refers to a product or warehouse that is not in the ERP database then nothing is written and the message goes to the DLQ
 - AC-1.19 Given a well-formed message when a required field is missing or a quantity is negative then nothing is written and the message goes to the DLQ
+- AC-1.20 Given an `order.placed.v1` event when the order is created then its `zn_Data` is the event's `occurredAt` in Polish local time, both in winter and in summer
+- AC-1.21 Given a well-formed message when its `occurredAt` has no UTC offset then nothing is written and the message goes to the DLQ
 
 ## Constraints
 Adhere to ADR-001 and ADR-002.
