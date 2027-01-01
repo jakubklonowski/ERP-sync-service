@@ -25,3 +25,19 @@ services:
       interval: 5s
       timeout: 10s
       retries: 20
+
+  rabbitmq-setup:
+    image: rabbitmq:4.4.2-management
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - ./docker/rabbitmq/definitions.json:/definitions.json:ro
+    command:
+      - rabbitmqadmin
+      - --host=rabbitmq
+      - --username=${RABBITMQ_USER:?copy .env.example to .env}
+      - --password=${RABBITMQ_PASSWORD:?copy .env.example to .env}
+      - definitions
+      - import
+      - --file=/definitions.json

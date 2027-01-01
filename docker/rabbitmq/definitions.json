@@ -1,0 +1,19 @@
+{
+  "policies": [
+    {
+      "vhost": "/",
+      "name": "erp-sync",
+      "pattern": "^erp-sync$",
+      "apply-to": "quorum_queues",
+      "priority": 0,
+      "definition": {
+        "dead-letter-exchange": "erp-sync.dlx",
+        "dead-letter-strategy": "at-least-once",
+        "overflow": "reject-publish",
+        "delayed-retry-type": "returned",
+        "delayed-retry-min": 5000,
+        "delayed-retry-max": 5000
+      }
+    }
+  ]
+}
