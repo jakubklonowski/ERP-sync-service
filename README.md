@@ -38,10 +38,8 @@ It has following tables:
 
 Like in an old system, the names are cryptic, values are coded and there are no foreign keys.
 
-The service also has a table of its own:
+The service also has tables of its own:
 - `inbox` - processed messages
-
-One more is planned:
 - `last_change` - `occurredAt` of the last change applied to each product and stock record. Older events are skipped to not overwrite more recent data
 
 ### What it is meant to show
@@ -135,3 +133,4 @@ Checks are run by a [pre-push git hook](.githooks/pre-push) which runs, before `
 ## Known limitations
 
 - Only the shop changes stock levels. A real ERP would often change them too, which would need synchronisation in both directions.
+- Events dated in the future are not rejected. One wrong date makes the service silently skip later changes to that product or stock record until that date.
